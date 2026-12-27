@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-O9BA4ZBhcRYGgwCvLq9v0WnrCTOgjtzLMHEdi1yQEzo='; script-src 'sha256-hhtLdQW2Ay1BcL2nxxS7ok6LFEXXYor2WlFcPt+aI0Q='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>LOG · the app</title>
+<style>html{background:#ff3a1d;color:#000;font:600 19px/1.35 system-ui,-apple-system,'Segoe UI',sans-serif}
+body{margin:0;padding:28px 22px;max-width:520px}
+h1{font-size:64px;line-height:1;margin:0 0 22px;letter-spacing:-.02em}
+p{margin:0 0 16px}
+a.b{display:block;background:#000;color:#ff3a1d;text-decoration:none;border-radius:999px;padding:16px 22px;margin:0 0 12px;text-align:center}
+small{display:block;font-weight:500;font-size:15px;margin-top:22px}</style></head><body>
+<h1>LOG</h1>
+<p id="who">LOG needs a browser that speaks Bluetooth.</p>
+<div id="ios"><p>iPhone, iPad: the free app Bluefy.</p>
+<a class="b" href="https://apps.apple.com/app/id1492822055">Bluefy in the App Store</a></div>
+<p>Android: Chrome, nothing to install.</p>
+<a class="b" href="../">Open the LOG page</a>
+<small>Then, on iPhone, open Bluefy and type the address of the LOG page. AUSGANG studio</small>
+<script>(() => {
+  const ua = navigator.userAgent || '';
+  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const android = /Android/.test(ua);
+  if (ios) { document.getElementById('who').textContent = 'iPhone: opening the App Store…'; location.replace('https://apps.apple.com/app/id1492822055'); }
+  else if (android) { document.getElementById('ios').hidden = true; document.getElementById('who').textContent = 'Android: no app needed. Chrome is enough.'; }
+})();</script>
+</body></html>
